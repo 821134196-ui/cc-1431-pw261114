@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "delivery-executor"
+version = "1.0.0"
+description = "Local config deploy/rollback executor with environment-scoped receipts and queue recovery benchmark"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools]
+packages = ["delivery_executor"]
+
+[tool.setuptools.package-data]
+delivery_executor = ["templates/bundle-2026.11/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,35 @@
+{
+  "bundle_id": "shared-config-templates",
+  "bundle_version": "2026.11.1431",
+  "released_at": "2026-11-14",
+  "shared_by": "platform-config-team",
+  "description": "测试(test)与预发(staging)共用的同一批配置模板；资源名在各自环境命名空间下相同，实例标签相似。",
+  "templates": [
+    {
+      "key": "gateway",
+      "kind": "config",
+      "name": "edge-gateway",
+      "template_file": "gateway.yaml.tpl",
+      "description": "边缘网关配置（两环境同名资源 edge-gateway）"
+    },
+    {
+      "key": "worker",
+      "kind": "config",
+      "name": "background-worker",
+      "template_file": "worker.yaml.tpl",
+      "description": "后台任务 worker 配置（两环境同名资源 background-worker）"
+    },
+    {
+      "key": "flags",
+      "kind": "config",
+      "name": "feature-flags",
+      "template_file": "flags.json.tpl",
+      "description": "特性开关配置（两环境同名资源 feature-flags）"
+    }
+  ],
+  "shared_params": {
+    "cluster": "shared-config-plane",
+    "template_revision": "2026.11",
+    "log_level": "info"
+  }
+}

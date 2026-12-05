@@ -1,0 +1,2008 @@
+{
+  "generated_at": 1796505333.6333373,
+  "generated_at_iso": "2026-12-06T05:15:33+0800",
+  "config": {
+    "repeats_per_topology": 5,
+    "latency_scale": 1.0,
+    "base_step_latency_ms": 12.0,
+    "slow_step": "test/config/edge-gateway",
+    "slow_step_latency_ms": 260.0,
+    "crash_point": "after slow step's resource mutation, before its receipt commit",
+    "workload": "2 envs x 3 compensation steps (shared template bundle)"
+  },
+  "topologies": {
+    "shared": {
+      "label": "共享队列（单消费者，全环境串行）",
+      "aggregate": {
+        "repeats": 5,
+        "drain_wall_ms": {
+          "median": 680.815,
+          "mean": 704.114
+        },
+        "test_settle_ms": {
+          "median": 536.494,
+          "all": [
+            548.123,
+            536.494,
+            641.111,
+            529.422,
+            533.054
+          ]
+        },
+        "staging_settle_ms": {
+          "median": 598.05,
+          "all": [
+            607.094,
+            598.05,
+            692.167,
+            587.719,
+            591.341
+          ]
+        },
+        "drain_wait_max_ms_median": 564.905,
+        "recovery_wall_ms": {
+          "median": 142.088,
+          "mean": 140.189
+        },
+        "recovery_driver_process_wall_ms_median": 302.487,
+        "reset_running_jobs_median": 1.0,
+        "adopted_from_state_median": 1.0,
+        "recovery_mutations_median": 1.0,
+        "recovery_provider_calls_median": 1.0,
+        "crash_faithful": true,
+        "audit_scope_ok": true
+      },
+      "cases": [
+        {
+          "topology": "shared",
+          "rep": 0,
+          "drain": {
+            "wall_ms": 691.801,
+            "metrics": {
+              "started_at": 1796505334.7732403,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 225.959,
+              "wait_max_ms": 573.23,
+              "wait_p95_ms": 573.23,
+              "run_total_ms": 498.677,
+              "run_max_ms": 291.65,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 265.71,
+                  "run_total_ms": 378.803
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 573.23,
+                  "run_total_ms": 119.874
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 6,
+                  "wait_avg_ms": 225.959,
+                  "wait_max_ms": 573.23
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.631,
+                "settle_ms": 548.123,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 69.133,
+                "settle_ms": 607.094,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_5aa3b630344f491c",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505337.1044412,
+              "committed_before": 4,
+              "state_dir": "/tmp/delivery-executor/bench/shared-r0-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 135.919,
+            "driver_process_wall_ms": 295.184,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 2,
+              "state_adopted": 1,
+              "mutations": 1,
+              "provider_calls": 1
+            },
+            "metrics": {
+              "started_at": 1796505337.2474265,
+              "jobs_claimed": 2,
+              "jobs_done": 2,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 709.013,
+              "wait_max_ms": 729.52,
+              "wait_p95_ms": 729.52,
+              "run_total_ms": 67.338,
+              "run_max_ms": 40.329,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 688.506,
+                  "run_total_ms": 27.009
+                },
+                "staging": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 729.52,
+                  "run_total_ms": 40.329
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 2,
+                  "wait_avg_ms": 709.013,
+                  "wait_max_ms": 729.52
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -666.841,
+                "settle_ms": 33.575,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -598.324,
+                "settle_ms": 95.537,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "shared",
+          "rep": 1,
+          "drain": {
+            "wall_ms": 680.815,
+            "metrics": {
+              "started_at": 1796505338.6966636,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 221.907,
+              "wait_max_ms": 564.905,
+              "wait_p95_ms": 564.905,
+              "run_total_ms": 494.771,
+              "run_max_ms": 288.284,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 262.719,
+                  "run_total_ms": 375.435
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 564.905,
+                  "run_total_ms": 119.336
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 6,
+                  "wait_avg_ms": 221.907,
+                  "wait_max_ms": 564.905
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.457,
+                "settle_ms": 536.494,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 66.927,
+                "settle_ms": 598.05,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_f4282dc77e694824",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505340.9426064,
+              "committed_before": 4,
+              "state_dir": "/tmp/delivery-executor/bench/shared-r1-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 142.088,
+            "driver_process_wall_ms": 293.111,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 2,
+              "state_adopted": 1,
+              "mutations": 1,
+              "provider_calls": 1
+            },
+            "metrics": {
+              "started_at": 1796505341.0761323,
+              "jobs_claimed": 2,
+              "jobs_done": 2,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 714.121,
+              "wait_max_ms": 735.915,
+              "wait_p95_ms": 735.915,
+              "run_total_ms": 70.917,
+              "run_max_ms": 42.993,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 692.327,
+                  "run_total_ms": 27.925
+                },
+                "staging": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 735.915,
+                  "run_total_ms": 42.993
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 2,
+                  "wait_avg_ms": 714.121,
+                  "wait_max_ms": 735.915
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -670.095,
+                "settle_ms": 36.16,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -603.086,
+                "settle_ms": 99.845,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "shared",
+          "rep": 2,
+          "drain": {
+            "wall_ms": 814.646,
+            "metrics": {
+              "started_at": 1796505343.08778,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 320.932,
+              "wait_max_ms": 670.331,
+              "wait_p95_ms": 670.331,
+              "run_total_ms": 554.848,
+              "run_max_ms": 289.594,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 381.965,
+                  "run_total_ms": 421.642
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 670.331,
+                  "run_total_ms": 133.206
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 6,
+                  "wait_avg_ms": 320.932,
+                  "wait_max_ms": 670.331
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.499,
+                "settle_ms": 641.111,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 119.397,
+                "settle_ms": 692.167,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_4fcde54a0df842c8",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505345.6047988,
+              "committed_before": 4,
+              "state_dir": "/tmp/delivery-executor/bench/shared-r2-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 142.763,
+            "driver_process_wall_ms": 302.487,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 2,
+              "state_adopted": 1,
+              "mutations": 1,
+              "provider_calls": 1
+            },
+            "metrics": {
+              "started_at": 1796505345.7505019,
+              "jobs_claimed": 2,
+              "jobs_done": 2,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 702.476,
+              "wait_max_ms": 720.59,
+              "wait_p95_ms": 720.59,
+              "run_total_ms": 70.031,
+              "run_max_ms": 45.531,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 684.362,
+                  "run_total_ms": 24.501
+                },
+                "staging": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 720.59,
+                  "run_total_ms": 45.531
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 2,
+                  "wait_avg_ms": 702.476,
+                  "wait_max_ms": 720.59
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -662.35,
+                "settle_ms": 31.902,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -596.152,
+                "settle_ms": 97.767,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "shared",
+          "rep": 3,
+          "drain": {
+            "wall_ms": 669.472,
+            "metrics": {
+              "started_at": 1796505347.175272,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 219.317,
+              "wait_max_ms": 553.172,
+              "wait_p95_ms": 553.172,
+              "run_total_ms": 485.68,
+              "run_max_ms": 279.502,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 260.711,
+                  "run_total_ms": 364.805
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 553.172,
+                  "run_total_ms": 120.875
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 6,
+                  "wait_avg_ms": 219.317,
+                  "wait_max_ms": 553.172
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.632,
+                "settle_ms": 529.422,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 65.4,
+                "settle_ms": 587.719,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_35aedbec1db04206",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505349.4120004,
+              "committed_before": 4,
+              "state_dir": "/tmp/delivery-executor/bench/shared-r3-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 142.673,
+            "driver_process_wall_ms": 311.205,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 2,
+              "state_adopted": 1,
+              "mutations": 1,
+              "provider_calls": 1
+            },
+            "metrics": {
+              "started_at": 1796505349.5550876,
+              "jobs_claimed": 2,
+              "jobs_done": 2,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 710.616,
+              "wait_max_ms": 734.62,
+              "wait_p95_ms": 734.62,
+              "run_total_ms": 76.227,
+              "run_max_ms": 40.282,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 686.612,
+                  "run_total_ms": 35.945
+                },
+                "staging": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 734.62,
+                  "run_total_ms": 40.282
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 2,
+                  "wait_avg_ms": 710.616,
+                  "wait_max_ms": 734.62
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -665.616,
+                "settle_ms": 41.6,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -599.518,
+                "settle_ms": 100.65,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "shared",
+          "rep": 4,
+          "drain": {
+            "wall_ms": 663.834,
+            "metrics": {
+              "started_at": 1796505351.2225268,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 212.73,
+              "wait_max_ms": 558.821,
+              "wait_p95_ms": 558.821,
+              "run_total_ms": 489.81,
+              "run_max_ms": 287.254,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 255.786,
+                  "run_total_ms": 368.006
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 558.821,
+                  "run_total_ms": 121.804
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 6,
+                  "wait_avg_ms": 212.73,
+                  "wait_max_ms": 558.821
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.484,
+                "settle_ms": 533.054,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 61.11,
+                "settle_ms": 591.341,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_eea5cdd4a9a64c41",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505353.5921106,
+              "committed_before": 4,
+              "state_dir": "/tmp/delivery-executor/bench/shared-r4-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 137.503,
+            "driver_process_wall_ms": 303.032,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 2,
+              "state_adopted": 1,
+              "mutations": 1,
+              "provider_calls": 1
+            },
+            "metrics": {
+              "started_at": 1796505353.7393112,
+              "jobs_claimed": 2,
+              "jobs_done": 2,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 650.842,
+              "wait_max_ms": 670.955,
+              "wait_p95_ms": 670.955,
+              "run_total_ms": 68.75,
+              "run_max_ms": 41.108,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 630.728,
+                  "run_total_ms": 27.642
+                },
+                "staging": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 670.955,
+                  "run_total_ms": 41.108
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 2,
+                  "wait_avg_ms": 650.842,
+                  "wait_max_ms": 670.955
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -606.912,
+                "settle_ms": 33.895,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -540.941,
+                "settle_ms": 96.478,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        }
+      ]
+    },
+    "shared-pool2": {
+      "label": "共享队列（2 消费者，等总并发）",
+      "aggregate": {
+        "repeats": 5,
+        "drain_wall_ms": {
+          "median": 523.166,
+          "mean": 518.586
+        },
+        "test_settle_ms": {
+          "median": 451.467,
+          "all": [
+            410.881,
+            416.044,
+            451.467,
+            482.705,
+            481.03
+          ]
+        },
+        "staging_settle_ms": {
+          "median": 211.91,
+          "all": [
+            168.198,
+            172.872,
+            211.91,
+            244.976,
+            258.15
+          ]
+        },
+        "drain_wait_max_ms_median": 191.79,
+        "recovery_wall_ms": {
+          "median": 70.896,
+          "mean": 69.824
+        },
+        "recovery_driver_process_wall_ms_median": 235.753,
+        "reset_running_jobs_median": 1.0,
+        "adopted_from_state_median": 1.0,
+        "recovery_mutations_median": 0.0,
+        "recovery_provider_calls_median": 0.0,
+        "crash_faithful": true,
+        "audit_scope_ok": true
+      },
+      "cases": [
+        {
+          "topology": "shared-pool2",
+          "rep": 0,
+          "drain": {
+            "wall_ms": 480.045,
+            "metrics": {
+              "started_at": 1796505355.2013648,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 81.344,
+              "wait_max_ms": 136.569,
+              "wait_p95_ms": 136.569,
+              "run_total_ms": 476.159,
+              "run_max_ms": 285.881,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 136.35,
+                  "run_total_ms": 366.755
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 136.569,
+                  "run_total_ms": 109.404
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 6,
+                  "wait_avg_ms": 81.344,
+                  "wait_max_ms": 136.569
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.671,
+                "settle_ms": 410.881,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 5.349,
+                "settle_ms": 168.198,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_d2df53c181d34338",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505357.3894844,
+              "committed_before": 5,
+              "state_dir": "/tmp/delivery-executor/bench/shared-pool2-r0-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 62.757,
+            "driver_process_wall_ms": 227.938,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 1,
+              "state_adopted": 1,
+              "mutations": 0,
+              "provider_calls": 0
+            },
+            "metrics": {
+              "started_at": 1796505357.5296705,
+              "jobs_claimed": 1,
+              "jobs_done": 1,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 604.898,
+              "wait_max_ms": 604.898,
+              "wait_p95_ms": 604.898,
+              "run_total_ms": 19.225,
+              "run_max_ms": 19.225,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 604.898,
+                  "run_total_ms": 19.225
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 1,
+                  "wait_avg_ms": 604.898,
+                  "wait_max_ms": 604.898
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -585.659,
+                "settle_ms": 22.488,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -579.875,
+                "settle_ms": -376.065,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "shared-pool2",
+          "rep": 1,
+          "drain": {
+            "wall_ms": 472.476,
+            "metrics": {
+              "started_at": 1796505358.9628696,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 82.627,
+              "wait_max_ms": 142.227,
+              "wait_p95_ms": 142.227,
+              "run_total_ms": 484.029,
+              "run_max_ms": 290.719,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 134.169,
+                  "run_total_ms": 376.949
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 142.227,
+                  "run_total_ms": 107.08
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 6,
+                  "wait_avg_ms": 82.627,
+                  "wait_max_ms": 142.227
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 1.055,
+                "settle_ms": 416.044,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 5.541,
+                "settle_ms": 172.872,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_e087fb73e2594bb4",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505361.1578271,
+              "committed_before": 5,
+              "state_dir": "/tmp/delivery-executor/bench/shared-pool2-r1-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 57.344,
+            "driver_process_wall_ms": 208.716,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 1,
+              "state_adopted": 1,
+              "mutations": 0,
+              "provider_calls": 0
+            },
+            "metrics": {
+              "started_at": 1796505361.2911108,
+              "jobs_claimed": 1,
+              "jobs_done": 1,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 627.416,
+              "wait_max_ms": 627.416,
+              "wait_p95_ms": 627.416,
+              "run_total_ms": 17.692,
+              "run_max_ms": 17.692,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 627.416,
+                  "run_total_ms": 17.692
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 1,
+                  "wait_avg_ms": 627.416,
+                  "wait_max_ms": 627.416
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -607.234,
+                "settle_ms": 23.608,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -601.27,
+                "settle_ms": -378.558,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "shared-pool2",
+          "rep": 2,
+          "drain": {
+            "wall_ms": 523.166,
+            "metrics": {
+              "started_at": 1796505362.7614295,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 118.178,
+              "wait_max_ms": 191.79,
+              "wait_p95_ms": 191.79,
+              "run_total_ms": 532.405,
+              "run_max_ms": 285.797,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 181.664,
+                  "run_total_ms": 386.992
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 191.79,
+                  "run_total_ms": 145.412
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 6,
+                  "wait_avg_ms": 118.178,
+                  "wait_max_ms": 191.79
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.831,
+                "settle_ms": 451.467,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 9.279,
+                "settle_ms": 211.91,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_b229974236ae47f1",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505364.8856666,
+              "committed_before": 5,
+              "state_dir": "/tmp/delivery-executor/bench/shared-pool2-r2-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 70.896,
+            "driver_process_wall_ms": 235.753,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 1,
+              "state_adopted": 1,
+              "mutations": 0,
+              "provider_calls": 0
+            },
+            "metrics": {
+              "started_at": 1796505365.0267797,
+              "jobs_claimed": 1,
+              "jobs_done": 1,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 631.603,
+              "wait_max_ms": 631.603,
+              "wait_p95_ms": 631.603,
+              "run_total_ms": 29.447,
+              "run_max_ms": 29.447,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 631.603,
+                  "run_total_ms": 29.447
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 1,
+                  "wait_avg_ms": 631.603,
+                  "wait_max_ms": 631.603
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -610.399,
+                "settle_ms": 36.693,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -604.334,
+                "settle_ms": -362.443,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "shared-pool2",
+          "rep": 3,
+          "drain": {
+            "wall_ms": 555.411,
+            "metrics": {
+              "started_at": 1796505366.3861358,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 123.345,
+              "wait_max_ms": 205.248,
+              "wait_p95_ms": 205.248,
+              "run_total_ms": 546.616,
+              "run_max_ms": 287.5,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 205.248,
+                  "run_total_ms": 397.65
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 204.949,
+                  "run_total_ms": 148.966
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 6,
+                  "wait_avg_ms": 123.345,
+                  "wait_max_ms": 205.248
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.568,
+                "settle_ms": 482.705,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 7.001,
+                "settle_ms": 244.976,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_71d743dc78264819",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505368.508089,
+              "committed_before": 5,
+              "state_dir": "/tmp/delivery-executor/bench/shared-pool2-r3-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 77.019,
+            "driver_process_wall_ms": 274.904,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 1,
+              "state_adopted": 1,
+              "mutations": 0,
+              "provider_calls": 0
+            },
+            "metrics": {
+              "started_at": 1796505368.6699193,
+              "jobs_claimed": 1,
+              "jobs_done": 1,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 654.227,
+              "wait_max_ms": 654.227,
+              "wait_p95_ms": 654.227,
+              "run_total_ms": 27.107,
+              "run_max_ms": 27.107,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 654.227,
+                  "run_total_ms": 27.107
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 1,
+                  "wait_avg_ms": 654.227,
+                  "wait_max_ms": 654.227
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -632.126,
+                "settle_ms": 36.018,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -622.525,
+                "settle_ms": -387.728,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "shared-pool2",
+          "rep": 4,
+          "drain": {
+            "wall_ms": 561.831,
+            "metrics": {
+              "started_at": 1796505370.4102602,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 124.581,
+              "wait_max_ms": 225.583,
+              "wait_p95_ms": 225.583,
+              "run_total_ms": 603.384,
+              "run_max_ms": 302.742,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 182.627,
+                  "run_total_ms": 452.269
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 225.583,
+                  "run_total_ms": 151.116
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 6,
+                  "wait_avg_ms": 124.581,
+                  "wait_max_ms": 225.583
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.716,
+                "settle_ms": 481.03,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 6.17,
+                "settle_ms": 258.15,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_b4f9ae62537145f1",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505372.5422788,
+              "committed_before": 5,
+              "state_dir": "/tmp/delivery-executor/bench/shared-pool2-r4-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 81.103,
+            "driver_process_wall_ms": 245.004,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 1,
+              "state_adopted": 1,
+              "mutations": 0,
+              "provider_calls": 0
+            },
+            "metrics": {
+              "started_at": 1796505372.6896944,
+              "jobs_claimed": 1,
+              "jobs_done": 1,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 642.446,
+              "wait_max_ms": 642.446,
+              "wait_p95_ms": 642.446,
+              "run_total_ms": 26.449,
+              "run_max_ms": 26.449,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 642.446,
+                  "run_total_ms": 26.449
+                }
+              },
+              "per_queue": {
+                "shared-rollback": {
+                  "jobs": 1,
+                  "wait_avg_ms": 642.446,
+                  "wait_max_ms": 642.446
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -619.021,
+                "settle_ms": 36.178,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -612.679,
+                "settle_ms": -374.733,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        }
+      ]
+    },
+    "per-env": {
+      "label": "分环境队列（test/staging 各 1 消费者）",
+      "aggregate": {
+        "repeats": 5,
+        "drain_wall_ms": {
+          "median": 559.867,
+          "mean": 537.675
+        },
+        "test_settle_ms": {
+          "median": 489.613,
+          "all": [
+            489.613,
+            492.016,
+            504.386,
+            418.775,
+            411.921
+          ]
+        },
+        "staging_settle_ms": {
+          "median": 233.204,
+          "all": [
+            251.029,
+            233.204,
+            244.256,
+            171.222,
+            180.584
+          ]
+        },
+        "drain_wait_max_ms_median": 207.695,
+        "recovery_wall_ms": {
+          "median": 74.415,
+          "mean": 75.239
+        },
+        "recovery_driver_process_wall_ms_median": 238.905,
+        "reset_running_jobs_median": 1.0,
+        "adopted_from_state_median": 1.0,
+        "recovery_mutations_median": 0.0,
+        "recovery_provider_calls_median": 0.0,
+        "crash_faithful": true,
+        "audit_scope_ok": true
+      },
+      "cases": [
+        {
+          "topology": "per-env",
+          "rep": 0,
+          "drain": {
+            "wall_ms": 559.867,
+            "metrics": {
+              "started_at": 1796505374.1830747,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 117.903,
+              "wait_max_ms": 207.695,
+              "wait_p95_ms": 207.695,
+              "run_total_ms": 584.962,
+              "run_max_ms": 308.561,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 193.746,
+                  "run_total_ms": 421.488
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 207.695,
+                  "run_total_ms": 163.474
+                }
+              },
+              "per_queue": {
+                "q-staging": {
+                  "jobs": 3,
+                  "wait_avg_ms": 120.826,
+                  "wait_max_ms": 207.695
+                },
+                "q-test": {
+                  "jobs": 3,
+                  "wait_avg_ms": 114.979,
+                  "wait_max_ms": 193.746
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.836,
+                "settle_ms": 489.613,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 7.045,
+                "settle_ms": 251.029,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_a56cf3c14ff04a48",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505376.4397087,
+              "committed_before": 5,
+              "state_dir": "/tmp/delivery-executor/bench/per-env-r0-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 77.707,
+            "driver_process_wall_ms": 240.504,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 1,
+              "state_adopted": 1,
+              "mutations": 0,
+              "provider_calls": 0
+            },
+            "metrics": {
+              "started_at": 1796505376.5817354,
+              "jobs_claimed": 1,
+              "jobs_done": 1,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 647.084,
+              "wait_max_ms": 647.084,
+              "wait_p95_ms": 647.084,
+              "run_total_ms": 26.974,
+              "run_max_ms": 26.974,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 647.084,
+                  "run_total_ms": 26.974
+                }
+              },
+              "per_queue": {
+                "q-test": {
+                  "jobs": 1,
+                  "wait_avg_ms": 647.084,
+                  "wait_max_ms": 647.084
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -626.034,
+                "settle_ms": 32.738,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -618.977,
+                "settle_ms": -387.234,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "per-env",
+          "rep": 1,
+          "drain": {
+            "wall_ms": 574.307,
+            "metrics": {
+              "started_at": 1796505377.9637024,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 121.994,
+              "wait_max_ms": 208.434,
+              "wait_p95_ms": 208.434,
+              "run_total_ms": 582.399,
+              "run_max_ms": 296.305,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 208.434,
+                  "run_total_ms": 419.207
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 184.345,
+                  "run_total_ms": 163.192
+                }
+              },
+              "per_queue": {
+                "q-staging": {
+                  "jobs": 3,
+                  "wait_avg_ms": 117.902,
+                  "wait_max_ms": 184.345
+                },
+                "q-test": {
+                  "jobs": 3,
+                  "wait_avg_ms": 126.086,
+                  "wait_max_ms": 208.434
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.572,
+                "settle_ms": 492.016,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 7.035,
+                "settle_ms": 233.204,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_4134b18378d24b0f",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505380.1823022,
+              "committed_before": 5,
+              "state_dir": "/tmp/delivery-executor/bench/per-env-r1-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 74.415,
+            "driver_process_wall_ms": 238.905,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 1,
+              "state_adopted": 1,
+              "mutations": 0,
+              "provider_calls": 0
+            },
+            "metrics": {
+              "started_at": 1796505380.320889,
+              "jobs_claimed": 1,
+              "jobs_done": 1,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 641.189,
+              "wait_max_ms": 641.189,
+              "wait_p95_ms": 641.189,
+              "run_total_ms": 26.998,
+              "run_max_ms": 26.998,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 641.189,
+                  "run_total_ms": 26.998
+                }
+              },
+              "per_queue": {
+                "q-test": {
+                  "jobs": 1,
+                  "wait_avg_ms": 641.189,
+                  "wait_max_ms": 641.189
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -627.188,
+                "settle_ms": 32.928,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -620.403,
+                "settle_ms": -362.622,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "per-env",
+          "rep": 2,
+          "drain": {
+            "wall_ms": 590.99,
+            "metrics": {
+              "started_at": 1796505381.7151065,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 127.332,
+              "wait_max_ms": 218.793,
+              "wait_p95_ms": 218.793,
+              "run_total_ms": 576.197,
+              "run_max_ms": 304.657,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 218.793,
+                  "run_total_ms": 414.268
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 205.53,
+                  "run_total_ms": 161.929
+                }
+              },
+              "per_queue": {
+                "q-staging": {
+                  "jobs": 3,
+                  "wait_avg_ms": 124.959,
+                  "wait_max_ms": 205.53
+                },
+                "q-test": {
+                  "jobs": 3,
+                  "wait_avg_ms": 129.705,
+                  "wait_max_ms": 218.793
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.62,
+                "settle_ms": 504.386,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 6.763,
+                "settle_ms": 244.256,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_1e35b02fdb4948f6",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505383.8527398,
+              "committed_before": 5,
+              "state_dir": "/tmp/delivery-executor/bench/per-env-r2-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 74.397,
+            "driver_process_wall_ms": 235.554,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 1,
+              "state_adopted": 1,
+              "mutations": 0,
+              "provider_calls": 0
+            },
+            "metrics": {
+              "started_at": 1796505383.993701,
+              "jobs_claimed": 1,
+              "jobs_done": 1,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 567.824,
+              "wait_max_ms": 567.824,
+              "wait_p95_ms": 567.824,
+              "run_total_ms": 26.428,
+              "run_max_ms": 26.428,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 567.824,
+                  "run_total_ms": 26.428
+                }
+              },
+              "per_queue": {
+                "q-test": {
+                  "jobs": 1,
+                  "wait_avg_ms": 567.824,
+                  "wait_max_ms": 567.824
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -551.709,
+                "settle_ms": 34.086,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -546.82,
+                "settle_ms": -391.274,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "per-env",
+          "rep": 3,
+          "drain": {
+            "wall_ms": 488.936,
+            "metrics": {
+              "started_at": 1796505385.3533566,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 84.816,
+              "wait_max_ms": 146.039,
+              "wait_p95_ms": 146.039,
+              "run_total_ms": 482.745,
+              "run_max_ms": 283.974,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 146.039,
+                  "run_total_ms": 365.619
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 137.336,
+                  "run_total_ms": 117.126
+                }
+              },
+              "per_queue": {
+                "q-staging": {
+                  "jobs": 3,
+                  "wait_avg_ms": 82.329,
+                  "wait_max_ms": 137.336
+                },
+                "q-test": {
+                  "jobs": 3,
+                  "wait_avg_ms": 87.303,
+                  "wait_max_ms": 146.039
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.678,
+                "settle_ms": 418.775,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 6.829,
+                "settle_ms": 171.222,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_0f8da99828eb42c3",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505387.4809773,
+              "committed_before": 5,
+              "state_dir": "/tmp/delivery-executor/bench/per-env-r3-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 57.38,
+            "driver_process_wall_ms": 216.228,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 1,
+              "state_adopted": 1,
+              "mutations": 0,
+              "provider_calls": 0
+            },
+            "metrics": {
+              "started_at": 1796505387.626594,
+              "jobs_claimed": 1,
+              "jobs_done": 1,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 570.844,
+              "wait_max_ms": 570.844,
+              "wait_p95_ms": 570.844,
+              "run_total_ms": 16.785,
+              "run_max_ms": 16.785,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 570.844,
+                  "run_total_ms": 16.785
+                }
+              },
+              "per_queue": {
+                "q-test": {
+                  "jobs": 1,
+                  "wait_avg_ms": 570.844,
+                  "wait_max_ms": 570.844
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -556.153,
+                "settle_ms": 23.353,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -551.594,
+                "settle_ms": -379.801,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        },
+        {
+          "topology": "per-env",
+          "rep": 4,
+          "drain": {
+            "wall_ms": 474.275,
+            "metrics": {
+              "started_at": 1796505389.0472212,
+              "jobs_claimed": 6,
+              "jobs_done": 6,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 87.102,
+              "wait_max_ms": 153.862,
+              "wait_p95_ms": 153.862,
+              "run_total_ms": 489.022,
+              "run_max_ms": 279.039,
+              "per_env": {
+                "test": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 140.411,
+                  "run_total_ms": 368.616
+                },
+                "staging": {
+                  "jobs": 3,
+                  "done": 3,
+                  "wait_max_ms": 153.862,
+                  "run_total_ms": 120.406
+                }
+              },
+              "per_queue": {
+                "q-staging": {
+                  "jobs": 3,
+                  "wait_avg_ms": 88.757,
+                  "wait_max_ms": 153.862
+                },
+                "q-test": {
+                  "jobs": 3,
+                  "wait_avg_ms": 85.446,
+                  "wait_max_ms": 140.411
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": 0.621,
+                "settle_ms": 411.921,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": 4.668,
+                "settle_ms": 180.584,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "crash": {
+            "exit_code": 77,
+            "marker": {
+              "point": "receipt-gap",
+              "step_id": "step_474089d4609f4e8e",
+              "coord": "test/config/edge-gateway",
+              "ts": 1796505391.2762153,
+              "committed_before": 5,
+              "state_dir": "/tmp/delivery-executor/bench/per-env-r4-crash"
+            }
+          },
+          "recovery": {
+            "recovery_wall_ms": 92.294,
+            "driver_process_wall_ms": 246.928,
+            "reset_running_jobs": 1,
+            "backfilled_jobs": 0,
+            "executor_stats": {
+              "receipts_committed": 1,
+              "state_adopted": 1,
+              "mutations": 0,
+              "provider_calls": 0
+            },
+            "metrics": {
+              "started_at": 1796505391.4205604,
+              "jobs_claimed": 1,
+              "jobs_done": 1,
+              "jobs_failed": 0,
+              "jobs_retried": 0,
+              "wait_avg_ms": 731.384,
+              "wait_max_ms": 731.384,
+              "wait_p95_ms": 731.384,
+              "run_total_ms": 32.869,
+              "run_max_ms": 32.869,
+              "per_env": {
+                "test": {
+                  "jobs": 1,
+                  "done": 1,
+                  "wait_max_ms": 731.384,
+                  "run_total_ms": 32.869
+                }
+              },
+              "per_queue": {
+                "q-test": {
+                  "jobs": 1,
+                  "wait_avg_ms": 731.384,
+                  "wait_max_ms": 731.384
+                }
+              }
+            },
+            "env_settle": {
+              "test": {
+                "first_start_ms": -704.246,
+                "settle_ms": 48.511,
+                "total_jobs": 3,
+                "done_jobs": 3
+              },
+              "staging": {
+                "first_start_ms": -697.601,
+                "settle_ms": -358.599,
+                "total_jobs": 3,
+                "done_jobs": 3
+              }
+            }
+          },
+          "audit_ok": true,
+          "audit_violations": []
+        }
+      ]
+    }
+  },
+  "conclusions": [
+    "并发回退稳态：共享单队列下 staging 的撤销 settle 中位数 598.05 ms（被 test 的慢补偿 260ms 队头阻塞）；分环境队列下 staging 仅 233.204 ms，两个环境并行收敛、互不阻塞。",
+    "崩溃恢复：共享单队列恢复墙钟中位数 142.088 ms，分环境队列 74.415 ms；恢复中从实际资源状态认领(in-doubt)步骤数两者均为 1（说明状态核对避免了对已生效动作的重复执行），而恢复期间实际资源变更中位数：shared=1、per-env=0。",
+    "等总并发对照：共享队列 + 2 消费者 drain 墙钟中位数 523.166 ms、恢复 70.896 ms，吞吐接近分环境队列；但所有环境仍共用同一持久队列与调度域，慢步骤/毒消息仍会进入共享积压，作用域与故障隔离不如分环境队列清晰。",
+    "作用域核对：全部 15 个崩溃-恢复单元的独立资源审计 全部通过；崩溃注入（exit 77 + crash marker）全部忠实触发。审计直接读取 resources.sqlite 与 ledger 交叉核对：每个回执的后置状态、每个资源事件的 op 环境绑定、每个操作触及的坐标前缀。"
+  ]
+}

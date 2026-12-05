@@ -1,0 +1,448 @@
+{
+  "all_passed": true,
+  "state_dir": "/tmp/delivery-executor/demo",
+  "checks": [
+    {
+      "name": "seed audit clean from actual resource state",
+      "ok": true,
+      "detail": "5/5 checks"
+    },
+    {
+      "name": "backup origin is test with persistent uuid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test drifted after backup",
+      "ok": true,
+      "detail": "3 coordinates changed"
+    },
+    {
+      "name": "staging unaffected by test-only new deploy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "restore plan scoped to backup origin (test)",
+      "ok": true,
+      "detail": "3 resource events, 0 foreign-env"
+    },
+    {
+      "name": "test actual resources back to backup snapshot",
+      "ok": true,
+      "detail": "all three coordinates match backup sha"
+    },
+    {
+      "name": "staging actual resources untouched by test restore",
+      "ok": true,
+      "detail": "staging hashes identical before/after restore"
+    },
+    {
+      "name": "audit after restore: receipts converge with actual state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "strict wrong-context restore refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tampered backup fails checksum verification",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "origin-rewritten backup rejected by checksum",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "concurrent per-env rollback drained all jobs",
+      "ok": true,
+      "detail": "{\"test\": {\"jobs\": 3, \"done\": 3, \"wait_max_ms\": 1179.457, \"run_total_ms\": 901.272}, \"staging\": {\"jobs\": 3, \"done\": 3, \"wait_max_ms\": 1013.737, \"run_total_ms\": 915.2}}"
+    },
+    {
+      "name": "audit after rollback: scope + convergence clean",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual test resources revoked (absent)",
+      "ok": true,
+      "detail": "3/3 absent"
+    },
+    {
+      "name": "actual staging resources revoked (absent)",
+      "ok": true,
+      "detail": "3/3 absent"
+    },
+    {
+      "name": "each rollback op touched only its own env coordinates (from resource events)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "found a real staging edge-gateway receipt to replay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "staging late receipt via test channel rejected (no cross-account posting)",
+      "ok": true,
+      "detail": "late_receipt_wrong_channel"
+    },
+    {
+      "name": "identity-contradictory receipt rejected",
+      "ok": true,
+      "detail": "environment_identity_mismatch"
+    },
+    {
+      "name": "correct-channel re-delivery is idempotent duplicate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test ledger account unchanged by the foreign late receipts",
+      "ok": true,
+      "detail": "test receipts 12->12"
+    },
+    {
+      "name": "inbox scan quarantines misrouted late receipt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all rejections durably recorded",
+      "ok": true,
+      "detail": "3 rejection rows"
+    },
+    {
+      "name": "final independent audit clean",
+      "ok": true,
+      "detail": "all checks ok"
+    }
+  ],
+  "summary": {
+    "environments": {
+      "staging": "fe7ccbf0-7a7a-46c5-8dfd-c00c0d9bdcb8",
+      "test": "83372205-3534-4ce1-bcb7-01c405a8f466"
+    },
+    "backup_id": "bak_70f10e6060544bbb",
+    "restore_op": "op_ac28b3d602af43aa",
+    "rollback": {
+      "test": "op_a36ccda0468e4994",
+      "staging": "op_0b2186dab3cc4d88"
+    },
+    "queue_metrics": {
+      "started_at": 1796505686.4661753,
+      "jobs_claimed": 6,
+      "jobs_done": 6,
+      "jobs_failed": 0,
+      "jobs_retried": 0,
+      "wait_avg_ms": 686.642,
+      "wait_max_ms": 1179.457,
+      "wait_p95_ms": 1179.457,
+      "run_total_ms": 1816.472,
+      "run_max_ms": 400.455,
+      "per_env": {
+        "test": {
+          "jobs": 3,
+          "done": 3,
+          "wait_max_ms": 1179.457,
+          "run_total_ms": 901.272
+        },
+        "staging": {
+          "jobs": 3,
+          "done": 3,
+          "wait_max_ms": 1013.737,
+          "run_total_ms": 915.2
+        }
+      },
+      "per_queue": {
+        "q-staging": {
+          "jobs": 3,
+          "wait_avg_ms": 658.905,
+          "wait_max_ms": 1013.737
+        },
+        "q-test": {
+          "jobs": 3,
+          "wait_avg_ms": 714.379,
+          "wait_max_ms": 1179.457
+        }
+      }
+    },
+    "env_settle": {
+      "test": {
+        "first_start_ms": 0.764,
+        "settle_ms": 1417.029,
+        "total_jobs": 3,
+        "done_jobs": 3
+      },
+      "staging": {
+        "first_start_ms": 40.392,
+        "settle_ms": 1367.301,
+        "total_jobs": 3,
+        "done_jobs": 3
+      }
+    },
+    "rejections": [
+      {
+        "reason": "late_receipt_wrong_channel",
+        "channel_env": "test",
+        "claimed_env_id": "staging"
+      },
+      {
+        "reason": "environment_identity_mismatch",
+        "channel_env": "test",
+        "claimed_env_id": "test"
+      },
+      {
+        "reason": "late_receipt_wrong_channel",
+        "channel_env": "test",
+        "claimed_env_id": "staging"
+      }
+    ],
+    "audit_final": {
+      "ok": true,
+      "checks": [
+        {
+          "name": "resource-event-scope",
+          "ok": true,
+          "detail": "0 cross-env resource events"
+        },
+        {
+          "name": "latest-receipt-state-convergence",
+          "ok": true,
+          "detail": "6 coordinates with terminal receipts, 0 drift"
+        },
+        {
+          "name": "receipt-event-correspondence",
+          "ok": true,
+          "detail": "18 receipt<->event pairs checked, 0 mismatch"
+        },
+        {
+          "name": "receipt-identity-binding",
+          "ok": true,
+          "detail": "0 identity mismatches among 18 receipts"
+        },
+        {
+          "name": "operation-scope-all-own-env",
+          "ok": true,
+          "detail": "0 ops touched foreign coordinates"
+        }
+      ],
+      "violations": [],
+      "per_env": {
+        "staging": {
+          "registered": true,
+          "present": 0,
+          "absent": 3,
+          "coordinates": [
+            {
+              "coord": "staging/config/background-worker",
+              "state": "absent",
+              "sha256": "cef856d6a6df417017a21ed2861512e28d1c9cbb26a8117d00368f529a871154",
+              "version": 1,
+              "last_op": "op_0b2186dab3cc4d88"
+            },
+            {
+              "coord": "staging/config/edge-gateway",
+              "state": "absent",
+              "sha256": "ba5958167cabd70316d612f41c5d06c14fc6b82d6fdf55a0bda5bd5b8d341543",
+              "version": 1,
+              "last_op": "op_0b2186dab3cc4d88"
+            },
+            {
+              "coord": "staging/config/feature-flags",
+              "state": "absent",
+              "sha256": "a7bb11d71b4710b3fdb5ed3f9375dff634ac7fac1a033b63a06d83cb445ee8fb",
+              "version": 1,
+              "last_op": "op_0b2186dab3cc4d88"
+            }
+          ]
+        },
+        "test": {
+          "registered": true,
+          "present": 0,
+          "absent": 3,
+          "coordinates": [
+            {
+              "coord": "test/config/background-worker",
+              "state": "absent",
+              "sha256": "7599546270a0bcd2cefdb9d6f098c78bb331248a87c92245d33cb8751e9cf261",
+              "version": 3,
+              "last_op": "op_a36ccda0468e4994"
+            },
+            {
+              "coord": "test/config/edge-gateway",
+              "state": "absent",
+              "sha256": "0a63a3922e64895fff255f35c35286dd2aeda6b59da7fdd56e727662943620e8",
+              "version": 3,
+              "last_op": "op_a36ccda0468e4994"
+            },
+            {
+              "coord": "test/config/feature-flags",
+              "state": "absent",
+              "sha256": "0a18baacec44664c592f220cc866e49fa848f9923d3bcc382d90ce2be5ce68f6",
+              "version": 3,
+              "last_op": "op_a36ccda0468e4994"
+            }
+          ]
+        }
+      },
+      "touched": [
+        {
+          "op_id": "op_ef4518c87c3c47f1",
+          "env_id": "test",
+          "kind": "deploy",
+          "status": "succeeded",
+          "events": 3,
+          "actions": {
+            "apply": 3
+          },
+          "coordinates": [
+            "test/config/background-worker",
+            "test/config/edge-gateway",
+            "test/config/feature-flags"
+          ],
+          "scope_ok": true
+        },
+        {
+          "op_id": "op_944375629e474989",
+          "env_id": "staging",
+          "kind": "deploy",
+          "status": "succeeded",
+          "events": 3,
+          "actions": {
+            "apply": 3
+          },
+          "coordinates": [
+            "staging/config/background-worker",
+            "staging/config/edge-gateway",
+            "staging/config/feature-flags"
+          ],
+          "scope_ok": true
+        },
+        {
+          "op_id": "op_3461e611026b4b3d",
+          "env_id": "test",
+          "kind": "deploy",
+          "status": "succeeded",
+          "events": 3,
+          "actions": {
+            "apply": 3
+          },
+          "coordinates": [
+            "test/config/background-worker",
+            "test/config/edge-gateway",
+            "test/config/feature-flags"
+          ],
+          "scope_ok": true
+        },
+        {
+          "op_id": "op_ac28b3d602af43aa",
+          "env_id": "test",
+          "kind": "restore",
+          "status": "succeeded",
+          "events": 3,
+          "actions": {
+            "restore": 3
+          },
+          "coordinates": [
+            "test/config/background-worker",
+            "test/config/edge-gateway",
+            "test/config/feature-flags"
+          ],
+          "scope_ok": true
+        },
+        {
+          "op_id": "op_a36ccda0468e4994",
+          "env_id": "test",
+          "kind": "rollback",
+          "status": "succeeded",
+          "events": 3,
+          "actions": {
+            "delete": 3
+          },
+          "coordinates": [
+            "test/config/background-worker",
+            "test/config/edge-gateway",
+            "test/config/feature-flags"
+          ],
+          "scope_ok": true
+        },
+        {
+          "op_id": "op_0b2186dab3cc4d88",
+          "env_id": "staging",
+          "kind": "rollback",
+          "status": "succeeded",
+          "events": 3,
+          "actions": {
+            "delete": 3
+          },
+          "coordinates": [
+            "staging/config/background-worker",
+            "staging/config/edge-gateway",
+            "staging/config/feature-flags"
+          ],
+          "scope_ok": true
+        }
+      ]
+    }
+  },
+  "transcript": [
+    "==============================================================================",
+    "本地配置执行器 · 环境身份与回执持久化 / 作用域隔离演示",
+    "==============================================================================",
+    "\n[1] 初始化状态目录并注册两个环境身份（同一批模板，相似实例名）",
+    "    - test     uuid=83372205-3534-4ce1-bcb7-01c405a8f466 display=测试环境",
+    "    - staging  uuid=fe7ccbf0-7a7a-46c5-8dfd-c00c0d9bdcb8 display=预发环境",
+    "    模板包: shared-config-templates@2026.11.1431 包含 3 个模板；两环境资源同名: edge-gateway, background-worker, feature-flags",
+    "  [PASS] seed audit clean from actual resource state -- 5/5 checks",
+    "\n[2] 为【测试环境 test】创建旧备份（备份内嵌原始环境身份）",
+    "    备份文件: /tmp/delivery-executor/demo/backups/backup-test-20261206-052123-60544bbb.json",
+    "    backup_id=bak_70f10e6060544bbb origin=test uuid=83372205",
+    "  [PASS] backup origin is test with persistent uuid",
+    "\n[3] 时间推移：仅 test 部署更新的模板修订（制造备份后的漂移）",
+    "    新部署 op=op_3461e611026b4b3d status=succeeded; 内容变化的资源: ['background-worker', 'edge-gateway', 'feature-flags']",
+    "  [PASS] test drifted after backup -- 3 coordinates changed",
+    "  [PASS] staging unaffected by test-only new deploy",
+    "\n[4] 以【预发 staging 上下文】恢复 test 的旧备份 —— 补偿只能作用于原环境",
+    "    恢复 op=op_ac28b3d602af43aa status=succeeded",
+    "    计划作用域 scope_env=test  restore=3 delete=0 unchanged=0",
+    "    上下文告警: caller context environment is 'staging' but backup belongs to 'test'; compensation is scoped to the backup origin only",
+    "  [PASS] restore plan scoped to backup origin (test) -- 3 resource events, 0 foreign-env",
+    "  [PASS] test actual resources back to backup snapshot -- all three coordinates match backup sha",
+    "  [PASS] staging actual resources untouched by test restore -- staging hashes identical before/after restore",
+    "  [PASS] audit after restore: receipts converge with actual state",
+    "\n[5] 防护性负例：严格上下文错配必须拒绝；篡改备份必须拒绝",
+    "    严格上下文拒绝: environment scope mismatch: expected='test' actual='staging' at restore --context-env (strict)",
+    "  [PASS] strict wrong-context restore refused",
+    "    篡改备份拒绝: backup checksum mismatch for /tmp/delivery-executor/demo/backups/tampered-test-backup.json: file may be corrupted or tampered",
+    "  [PASS] tampered backup fails checksum verification",
+    "  [PASS] origin-rewritten backup rejected by checksum",
+    "\n[6] 并发回退：test 与 staging 同时撤销（分环境队列，互不阻塞）",
+    "    rollback op=op_a36ccda0468e4994 env=test steps=3 parent=op_ef4518c87c3c47f1",
+    "    rollback op=op_0b2186dab3cc4d88 env=staging steps=3 parent=op_944375629e474989",
+    "    test     撤销完成耗时(相对启动)=1417.029 ms jobs=3/3",
+    "    staging  撤销完成耗时(相对启动)=1367.301 ms jobs=3/3",
+    "  [PASS] concurrent per-env rollback drained all jobs -- {\"test\": {\"jobs\": 3, \"done\": 3, \"wait_max_ms\": 1179.457, \"run_total_ms\": 901.272}, \"staging\": {\"jobs\": 3, \"done\": 3, \"wait_max_ms\": 1013.737, \"run_total_ms\": 915.2}}",
+    "  [PASS] audit after rollback: scope + convergence clean",
+    "  [PASS] actual test resources revoked (absent) -- 3/3 absent",
+    "  [PASS] actual staging resources revoked (absent) -- 3/3 absent",
+    "  [PASS] each rollback op touched only its own env coordinates (from resource events)",
+    "\n[7] 晚回执串账攻击：staging 的回执迟到，被投到 test 通道",
+    "  [PASS] found a real staging edge-gateway receipt to replay",
+    "    错通道晚回执摄入结果: accepted=False reason=late_receipt_wrong_channel",
+    "  [PASS] staging late receipt via test channel rejected (no cross-account posting) -- late_receipt_wrong_channel",
+    "    身份矛盾回执摄入结果: accepted=False reason=environment_identity_mismatch",
+    "  [PASS] identity-contradictory receipt rejected -- environment_identity_mismatch",
+    "    正确通道重投: accepted=True duplicate=True reason=duplicate_already_booked",
+    "  [PASS] correct-channel re-delivery is idempotent duplicate",
+    "  [PASS] test ledger account unchanged by the foreign late receipts -- test receipts 12->12",
+    "  [PASS] inbox scan quarantines misrouted late receipt",
+    "  [PASS] all rejections durably recorded -- 3 rejection rows",
+    "  [PASS] final independent audit clean -- all checks ok"
+  ]
+}
